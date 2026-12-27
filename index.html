@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>KonKur — Konten Kurikulum & Pembelajaran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-surface: #F2F4F3;
+      --bg-card: #F8FAF9;
+      --bg-white: #FFFFFF;
+      --sage: #678E80;
+      --sage-dark: #527568;
+      --sage-soft: #E4EEE9;
+      --sage-border: #C8DDD4;
+      --slate: #455B6E;
+      --slate-dark: #324454;
+      --slate-muted: #6E8090;
+      --gold: #DDA052;
+      --gold-soft: #FBF1E3;
+      --coral: #F05A5B;
+      --orange: #F38C28;
+      --radius-card: 22px;
+      --radius-pill: 999px;
+      --shadow-card: 0 8px 20px rgba(40, 62, 55, 0.14);
+      --shadow-soft: 0 4px 12px rgba(40, 62, 55, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: #DDE5E1;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate);
+      overflow: hidden;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(30, 48, 42, 0.18);
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-surface);
+      animation: fadeIn 0.24s ease;
+    }
+    .screen.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= LOGO GAMBAR ASLI ================= */
+    .logo-crop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+    .logo-crop img {
+      width: 134%;
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .logo-crop-splash {
+      width: 270px;
+      height: 112px;
+    }
+    .logo-crop-header {
+      width: 164px;
+      height: 66px;
+    }
+
+    /* ================= ASET IKON PNG ================= */
+    .menu-icon-img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+    .menu-card.menu-wide .menu-icon-img {
+      width: 72px;
+      height: 72px;
+    }
+    .nav-icon-img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+    .nav-icon-img.is-back {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ================= SCREEN 1: SPLASH ================= */
+    #screen-splash {
+      justify-content: center;
+      align-items: center;
+      padding: 32px 24px;
+      background: var(--bg-surface);
+    }
+    .splash-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .btn-mulai {
+      background: var(--sage);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 48px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(103, 142, 128, 0.32);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-mulai:active {
+      transform: scale(0.96);
+      background: var(--sage-dark);
+    }
+
+    /* ================= HEADER & BOTTOM NAV ================= */
+    .app-header {
+      background: var(--bg-surface);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 5;
+      min-height: 76px;
+    }
+    .header-pill-tag {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .bottom-nav-wrap {
+      background: var(--bg-surface);
+      padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    .bottom-nav-pill {
+      background: var(--sage);
+      border-radius: var(--radius-pill);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 10px;
+      box-shadow: 0 6px 16px rgba(69, 91, 110, 0.18);
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .nav-btn:active {
+      transform: scale(0.9);
+    }
+    .nav-btn.is-current {
+      background: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.72);
+    }
+
+    /* ================= SCREEN 2: MENU UTAMA ================= */
+    .menu-stage {
+      flex: 1;
+      background: var(--sage);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--bg-card);
+      border: none;
+      border-radius: var(--radius-card);
+      padding: 18px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      text-align: center;
+    }
+    .menu-card:active {
+      transform: scale(0.96);
+    }
+    .menu-card .card-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate);
+      letter-spacing: 0.2px;
+    }
+    .menu-card.menu-wide {
+      grid-column: span 2;
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 18px 20px;
+      gap: 16px;
+    }
+    .menu-wide-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .menu-wide-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--slate);
+    }
+    .menu-wide-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage-dark);
+    }
+
+    /* ================= SUB-PAGES ================= */
+    .sub-body {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      padding: 0 0 24px;
+    }
+    .sub-hero {
+      background: var(--sage);
+      color: #FFFFFF;
+      padding: 20px 22px 26px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      margin-bottom: 18px;
+    }
+    .sub-hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+    .sub-hero h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .sub-hero p {
+      font-size: 13px;
+      opacity: 0.92;
+      line-height: 1.5;
+    }
+    .sub-section {
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-card {
+      background: var(--bg-white);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #E5ECE8;
+    }
+    .info-card.accent-sage {
+      border-left: 5px solid var(--sage);
+    }
+    .info-card.accent-gold {
+      border-left: 5px solid var(--gold);
+    }
+    .info-card h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-card p, .info-card li {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #4D6070;
+    }
+    .info-card ul, .info-card ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat-box {
+      background: var(--bg-white);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid var(--sage-border);
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--sage-dark);
+    }
+    .stat-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-muted);
+      margin-top: 2px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .dev-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .dev-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      border: 3px solid var(--sage);
+      color: var(--slate);
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= SCREEN 3: KONTEN PEMBELAJARAN ================= */
+    #screen-konten {
+      background: #1B2724;
+    }
+    .feed-topbar {
+      position: relative;
+      background: var(--bg-surface);
+      padding: 10px 14px;
+      z-index: 20;
+      border-bottom: 1px solid var(--sage-border);
+      flex-shrink: 0;
+    }
+    .feed-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .feed-back-btn {
+      background: var(--sage);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .feed-counter {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--slate);
+    }
+    .feed-list-btn {
+      background: var(--gold-soft);
+      color: var(--slate);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      border: 1px solid var(--sage-border);
+      background: var(--bg-white);
+      color: var(--slate);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cat-chip.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .video-feed {
+      flex: 1;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .video-feed::-webkit-scrollbar { display: none; }
+
+    .video-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: #182320;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .player-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      background: #141E1B;
+      overflow: hidden;
+    }
+    .player-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .poster-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .poster-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(24,35,32,0.32) 0%, rgba(24,35,32,0.18) 50%, rgba(24,35,32,0.68) 100%);
+    }
+    .play-circle-btn {
+      position: relative;
+      z-index: 3;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(103, 142, 128, 0.92);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+      transition: transform 0.15s ease;
+    }
+    .play-circle-btn:active { transform: scale(0.92); }
+    .play-hint {
+      position: relative;
+      z-index: 3;
+      margin-top: 10px;
+      background: rgba(24, 35, 32, 0.76);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .action-rail {
+      position: absolute;
+      right: 12px;
+      bottom: 16px;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .rail-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: #FFFFFF;
+    }
+    .rail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(242, 244, 243, 0.94);
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+      border: 2px solid var(--sage);
+      transition: transform 0.15s ease;
+    }
+    .rail-btn:active .rail-icon { transform: scale(0.9); }
+    .rail-btn.done .rail-icon {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--gold);
+    }
+    .rail-btn.ref-btn .rail-icon {
+      border-color: var(--gold);
+    }
+    .rail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+    }
+
+    .slide-caption {
+      position: relative;
+      flex-shrink: 0;
+      z-index: 10;
+      padding: 13px 16px calc(14px + env(safe-area-inset-bottom));
+      background: #1C2925;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+    .slide-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .badge-cat {
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+    .badge-num {
+      background: rgba(221, 160, 82, 0.22);
+      border: 1px solid var(--gold);
+      color: #FFE5C2;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+    .slide-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .slide-preview {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #DCE5E1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .slide-cta-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sheet-open {
+      background: var(--bg-surface);
+      color: var(--slate);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-yt-link {
+      background: rgba(103, 142, 128, 0.35);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.45);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ================= RINGKASAN & REFERENSI SHEET ================= */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 48, 56, 0.56);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+    .sheet-panel {
+      width: 100%;
+      max-height: 82%;
+      background: var(--bg-surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.28);
+    }
+    .sheet-header {
+      background: var(--sage);
+      color: #FFFFFF;
+      padding: 12px 18px 16px;
+    }
+    .sheet-handle {
+      width: 44px;
+      height: 4px;
+      background: rgba(255,255,255,0.45);
+      border-radius: 99px;
+      margin: 0 auto 10px;
+    }
+    .sheet-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .sheet-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FDE7C8;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+    .sheet-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .sheet-close {
+      background: rgba(255,255,255,0.2);
+      color: #FFFFFF;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sheet-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--sage-border);
+    }
+    .sheet-tab {
+      border: 1px solid var(--sage-border);
+      background: var(--sage-soft);
+      color: var(--slate);
+      padding: 9px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sheet-tab.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    .sheet-tab.ref-tab.active {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: #FFFFFF;
+    }
+    .sheet-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .summary-box {
+      background: var(--bg-white);
+      border-radius: 16px;
+      padding: 15px 16px;
+      border-left: 5px solid var(--sage);
+      box-shadow: var(--shadow-soft);
+    }
+    .summary-box h3 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--sage-dark);
+      margin-bottom: 6px;
+    }
+    .summary-box p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--slate);
+    }
+    .keypoint-box {
+      background: var(--sage-soft);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--sage-border);
+    }
+    .keypoint-box h3 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+    .keypoint-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .keypoint-box li {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--slate-dark);
+    }
+    .ref-card {
+      background: var(--bg-white);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border-left: 5px solid var(--gold);
+      box-shadow: var(--shadow-soft);
+    }
+    .ref-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #9A641E;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+    .ref-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--slate);
+    }
+
+    .playlist-item {
+      background: var(--bg-white);
+      border: 1px solid #E2EAE6;
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .playlist-item.active-item {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+    .pl-idx {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .playlist-item.watched .pl-idx {
+      background: var(--gold);
+    }
+    .pl-meta { flex: 1; min-width: 0; }
+    .pl-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+      line-height: 1.3;
+    }
+    .pl-sub {
+      font-size: 11px;
+      color: var(--slate-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= QUIZ ================= */
+    .quiz-progress-track {
+      height: 8px;
+      background: rgba(255,255,255,0.28);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 3.33%;
+      transition: width 0.25s ease;
+    }
+    .quiz-cat-pill {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+    .quiz-q-text {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--slate);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 2px solid #DCE5E1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-opt.correct {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+    .quiz-opt.wrong {
+      background: #FDECEC;
+      border-color: var(--coral);
+      color: #B43233;
+    }
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: var(--gold-soft);
+      color: var(--slate-dark);
+      border-left: 4px solid var(--gold);
+      display: none;
+    }
+    .btn-primary-pill {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--sage);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== SCREEN 1: SPLASH ==================== -->
+    <section id="screen-splash" class="screen active">
+      <div class="splash-wrap">
+        <div class="logo-crop logo-crop-splash">
+          <img src="logo-konkur.png" alt="KonKur — Konten Kurikulum & Pembelajaran" />
+        </div>
+        <button class="btn-mulai" onclick="goScreen('menu')">MULAI</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: MENU UTAMA ==================== -->
+    <section id="screen-menu" class="screen">
+      <header class="app-header">
+        <div class="logo-crop logo-crop-header">
+          <img src="logo-konkur.png" alt="KonKur" />
+        </div>
+        <span class="header-pill-tag" id="menu-progress-pill">0 / 33</span>
+      </header>
+
+      <main class="menu-stage">
+        <div class="menu-grid">
+          <!-- Kiri Atas: CAPAIAN -->
+          <button class="menu-card" onclick="goScreen('capaian')">
+            <img class="menu-icon-img" src="goal.png" alt="Capaian" />
+            <span class="card-label">Capaian</span>
+          </button>
+
+          <!-- Kanan Atas: PETUNJUK -->
+          <button class="menu-card" onclick="goScreen('petunjuk')">
+            <img class="menu-icon-img" src="guide.png" alt="Petunjuk" />
+            <span class="card-label">Petunjuk</span>
+          </button>
+
+          <!-- Tengah Lebar: KONTEN PEMBELAJARAN! -->
+          <button class="menu-card menu-wide" onclick="goScreen('konten')">
+            <img class="menu-icon-img" src="content.png" alt="Konten Pembelajaran" />
+            <div class="menu-wide-text">
+              <span class="menu-wide-title">Konten<br/>Pembelajaran!</span>
+              <span class="menu-wide-sub">33 Video • Ringkasan • Referensi</span>
+            </div>
+          </button>
+
+          <!-- Bawah Kiri: DEVELOPER -->
+          <button class="menu-card" onclick="goScreen('developer')">
+            <img class="menu-icon-img" src="develop.png" alt="Developer" />
+            <span class="card-label">Developer</span>
+          </button>
+
+          <!-- Bawah Kanan: QUIZ -->
+          <button class="menu-card" onclick="goScreen('quiz')">
+            <img class="menu-icon-img" src="quiz.png" alt="Quiz" />
+            <span class="card-label">Quiz</span>
+          </button>
+        </div>
+      </main>
+
+      <div class="bottom-nav-wrap" data-nav="menu"></div>
+    </section>
+
+    <!-- ==================== SCREEN 3: KONTEN PEMBELAJARAN ==================== -->
+    <section id="screen-konten" class="screen">
+      <div class="feed-topbar">
+        <div class="feed-top-row">
+          <button class="feed-back-btn" onclick="goScreen('menu')">‹ Menu</button>
+          <span class="feed-counter" id="feed-counter">1 / 33</span>
+          <button class="feed-list-btn" onclick="openPlaylistDrawer()">☰ Daftar Video</button>
+        </div>
+        <div class="cat-strip" id="cat-strip"></div>
+      </div>
+
+      <div class="video-feed" id="video-feed"></div>
+    </section>
+
+    <!-- ==================== SCREEN 4: CAPAIAN ==================== -->
+    <section id="screen-capaian" class="screen">
+      <header class="app-header">
+        <span style="font-weight:800;font-size:17px;color:var(--slate)">Capaian Pembelajaran</span>
+        <span class="header-pill-tag">KonKur</span>
+      </header>
+      <div class="sub-body">
+        <div class="sub-hero">
+          <span class="sub-hero-tag">Mata Kuliah Kurikulum &amp; Pembelajaran</span>
+          <h1>Target Kompetensi</h1>
+          <p>Arah kompetensi mahasiswa dalam memahami konsep, landasan, komponen, model pengembangan, sejarah, serta evaluasi kurikulum.</p>
+        </div>
+        <div class="sub-section">
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-val" id="stat-watched">0 / 33</div>
+              <div class="stat-lbl">Konten Ditandai Selesai</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-quiz">-</div>
+              <div class="stat-lbl">Skor Terbaik Quiz</div>
+            </div>
+          </div>
+
+          <div class="info-card accent-sage">
+            <h2>Capaian Pembelajaran Mata Kuliah (CPMK)</h2>
+            <p>Mahasiswa mampu menganalisis hakikat, landasan, komponen, model pengembangan, dinamika sejarah kurikulum di Indonesia, serta merancang evaluasi kurikulum secara kritis dan kontekstual.</p>
+          </div>
+
+          <div class="info-card accent-gold">
+            <h2>Sub-CPMK per Kelompok Materi</h2>
+            <ul>
+              <li><strong>Konsep, Prinsip &amp; Proses:</strong> Menjelaskan perkembangan, tahapan pengembangan, serta prinsip efektivitas, efisiensi, dan konsistensi kurikulum.</li>
+              <li><strong>Landasan Kurikulum:</strong> Menguraikan landasan filosofis, psikologis, sosiologis, dan IPTEK dalam penyusunan kurikulum.</li>
+              <li><strong>Komponen Kurikulum:</strong> Menganalisis keterkaitan komponen tujuan, isi/pengalaman belajar, siswa, dan evaluasi.</li>
+              <li><strong>Model Pengembangan:</strong> Membandingkan karakteristik model Tyler, Hilda Taba, Wheeler, dan Oliva.</li>
+              <li><strong>Sejarah Kurikulum Indonesia:</strong> Merunut evolusi Kurikulum 1947, 1952, 1975, 1984 (CBSA), 2004 (KBK), 2013 (K-13), hingga Kurikulum Merdeka.</li>
+              <li><strong>Evaluasi Model CIPP:</strong> Menerapkan evaluasi <em>Context, Input, Process,</em> dan <em>Product</em> pada studi kasus pembelajaran.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav-wrap" data-nav="capaian"></div>
+    </section>
+
+    <!-- ==================== SCREEN 5: PETUNJUK ==================== -->
+    <section id="screen-petunjuk" class="screen">
+      <header class="app-header">
+        <span style="font-weight:800;font-size:17px;color:var(--slate)">Petunjuk Penggunaan</span>
+        <span class="header-pill-tag">Panduan</span>
+      </header>
+      <div class="sub-body">
+        <div class="sub-hero">
+          <span class="sub-hero-tag">Cara Menggunakan Aplikasi</span>
+          <h1>Panduan KonKur</h1>
+          <p>Ikuti langkah singkat berikut untuk memaksimalkan pengalaman belajar menggunakan 33 video pendek dan fitur interaktif KonKur.</p>
+        </div>
+        <div class="sub-section">
+          <div class="info-card accent-sage">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div>
+                <h2 style="margin-bottom:4px">Navigasi Menu Utama</h2>
+                <p>Pilih menu <strong>Capaian</strong> untuk melihat target belajar, <strong>Konten Pembelajaran!</strong> untuk menonton 33 video vertikal, <strong>Quiz</strong> untuk latihan 30 soal evaluasi, dan <strong>Developer</strong> untuk informasi pengembang.</p>
+              </div>
+            </div>
+          </div>
+          <div class="info-card accent-sage">
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div>
+                <h2 style="margin-bottom:4px">Geser Vertikal &amp; Filter Kategori</h2>
+                <p>Di halaman <strong>Konten Pembelajaran!</strong>, geser layar ke atas/bawah ala media sosial untuk berpindah video. Gunakan bilah kategori di atas atau tombol <strong>Daftar Video</strong> untuk melompat cepat ke topik tertentu.</p>
+              </div>
+            </div>
+          </div>
+          <div class="info-card accent-gold">
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div>
+                <h2 style="margin-bottom:4px">Buka Ringkasan &amp; Referensi</h2>
+                <p>Ketuk ikon <strong>Ringkasan</strong> atau <strong>Referensi</strong> di sisi kanan video untuk membaca intisari materi, poin kunci, dan sumber pustaka akademik yang relevan tanpa keluar dari video.</p>
+              </div>
+            </div>
+          </div>
+          <div class="info-card accent-gold">
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div>
+                <h2 style="margin-bottom:4px">Tandai Progres &amp; Kerjakan Quiz</h2>
+                <p>Ketuk ikon <strong>Selesai (✓)</strong> pada setiap video untuk mencatat progres belajar Anda. Jika pemutar tertanam terkendala jaringan, gunakan tombol <strong>YouTube</strong>. Setelah tuntas, uji pemahaman lewat menu <strong>Quiz</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav-wrap" data-nav="petunjuk"></div>
+    </section>
+
+    <!-- ==================== SCREEN 6: DEVELOPER ==================== -->
+    <section id="screen-developer" class="screen">
+      <header class="app-header">
+        <span style="font-weight:800;font-size:17px;color:var(--slate)">Profil Pengembang</span>
+        <span class="header-pill-tag">Tentang</span>
+      </header>
+      <div class="sub-body">
+        <div class="sub-hero">
+          <span class="sub-hero-tag">Tim &amp; Informasi Aplikasi</span>
+          <h1>Developer KonKur</h1>
+          <p>Media pembelajaran mobile berbasis kurasi video pendek untuk mata kuliah Kurikulum &amp; Pembelajaran.</p>
+        </div>
+        <div class="sub-section">
+          <div class="info-card accent-sage">
+            <div class="dev-profile">
+              <div class="dev-avatar">AS</div>
+              <div>
+                <h2 style="margin-bottom:2px">Adrie Satrio, M.Pd.</h2>
+                <p style="font-size:12.5px;color:var(--sage-dark);font-weight:700">Dosen Pengampu &amp; Pengembang Media</p>
+                <p style="font-size:12.5px;margin-top:3px">Program Studi Teknologi Pendidikan<br/>FKIP Universitas Bengkulu</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card accent-gold">
+            <h2>Kontributor Konten Video</h2>
+            <p>Seluruh 33 video pembelajaran vertikal (9:16) merupakan hasil karya kolaboratif mahasiswa mata kuliah <strong>Kurikulum &amp; Pembelajaran</strong> yang telah dikurasi dan dikelompokkan berdasarkan capaian pembelajaran.</p>
+          </div>
+
+          <div class="info-card">
+            <h2>Informasi Versi</h2>
+            <ul>
+              <li><strong>Nama Aplikasi:</strong> KonKur (Konten Kurikulum &amp; Pembelajaran)</li>
+              <li><strong>Versi:</strong> 1.0 (HTML5 Mobile Learning)</li>
+              <li><strong>Kontak:</strong> adrie.satrio@unib.ac.id</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav-wrap" data-nav="developer"></div>
+    </section>
+
+    <!-- ==================== SCREEN 7: QUIZ (30 SOAL) ==================== -->
+    <section id="screen-quiz" class="screen">
+      <header class="app-header">
+        <span style="font-weight:800;font-size:17px;color:var(--slate)">Quiz Evaluasi</span>
+        <span class="header-pill-tag" id="quiz-score-badge">Skor: 0</span>
+      </header>
+      <div class="sub-body" id="quiz-scroll-body">
+        <div class="sub-hero">
+          <span class="sub-hero-tag" id="quiz-kicker">Soal 1 dari 30</span>
+          <h1>Uji Pemahaman Kurikulum</h1>
+          <p>Jawab 30 pertanyaan pilihan ganda yang mencakup seluruh 6 kelompok materi dari 33 konten KonKur.</p>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+        </div>
+        <div class="sub-section" id="quiz-container"></div>
+      </div>
+      <div class="bottom-nav-wrap" data-nav="quiz"></div>
+    </section>
+
+    <!-- ==================== BOTTOM SHEET: RINGKASAN & REFERENSI ==================== -->
+    <div class="sheet-backdrop" id="info-sheet" onclick="closeSheetOnBackdrop(event, 'info-sheet')">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <div class="sheet-handle"></div>
+          <div class="sheet-header-row">
+            <div>
+              <div class="sheet-kicker" id="sheet-kicker">KATEGORI • DURASI</div>
+              <div class="sheet-title" id="sheet-title">Judul Video</div>
+            </div>
+            <button class="sheet-close" onclick="closeSheet('info-sheet')" aria-label="Tutup">×</button>
+          </div>
+        </div>
+        <div class="sheet-tabs">
+          <button class="sheet-tab active" id="tab-ringkasan" onclick="switchSheetTab('ringkasan')">Ringkasan Materi</button>
+          <button class="sheet-tab ref-tab" id="tab-referensi" onclick="switchSheetTab('referensi')">Referensi</button>
+        </div>
+        <div class="sheet-content" id="sheet-content"></div>
+      </div>
+    </div>
+
+    <!-- ==================== BOTTOM SHEET: DAFTAR 33 VIDEO ==================== -->
+    <div class="sheet-backdrop" id="playlist-sheet" onclick="closeSheetOnBackdrop(event, 'playlist-sheet')">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <div class="sheet-handle"></div>
+          <div class="sheet-header-row">
+            <div>
+              <div class="sheet-kicker">NAVIGASI CEPAT</div>
+              <div class="sheet-title" id="playlist-sheet-title">Daftar Konten Pembelajaran</div>
+            </div>
+            <button class="sheet-close" onclick="closeSheet('playlist-sheet')" aria-label="Tutup">×</button>
+          </div>
+        </div>
+        <div class="sheet-content" id="playlist-content"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ================= REFERENSI AKADEMIK PER KATEGORI ================= */
+    const CATEGORY_REFS = {
+      "Konsep & Prinsip": [
+        { tag: "Buku Utama", text: "Sukmadinata, N. S. (2019). <em>Pengembangan Kurikulum: Teori dan Praktek</em>. Bandung: PT Remaja Rosdakarya." },
+        { tag: "Konsep Dasar", text: "Hamalik, O. (2017). <em>Dasar-Dasar Pengembangan Kurikulum</em>. Bandung: PT Remaja Rosdakarya." },
+        { tag: "Rujukan Internasional", text: "Ornstein, A. C., & Hunkins, F. P. (2018). <em>Curriculum: Foundations, Principles, and Issues</em> (7th ed.). Pearson." }
+      ],
+      "Landasan": [
+        { tag: "Landasan Filosofis & Sosiologis", text: "Ornstein, A. C., & Hunkins, F. P. (2018). <em>Curriculum: Foundations, Principles, and Issues</em> (7th ed.). Pearson." },
+        { tag: "Landasan Psikologis & IPTEK", text: "Sukmadinata, N. S. (2019). <em>Pengembangan Kurikulum: Teori dan Praktek</em>. Bandung: PT Remaja Rosdakarya." },
+        { tag: "Konteks Indonesia", text: "Sanjaya, W. (2015). <em>Kurikulum dan Pembelajaran: Teori dan Praktik Pengembangan KTSP</em>. Jakarta: Kencana." }
+      ],
+      "Komponen": [
+        { tag: "Regulasi Nasional", text: "Republik Indonesia. (2003). <em>Undang-Undang Nomor 20 Tahun 2003 tentang Sistem Pendidikan Nasional</em>." },
+        { tag: "Taksonomi & Tujuan", text: "Anderson, L. W., & Krathwohl, D. R. (2001). <em>A Taxonomy for Learning, Teaching, and Assessing</em>. Longman." },
+        { tag: "Anatomi Kurikulum", text: "Sanjaya, W. (2015). <em>Kurikulum dan Pembelajaran</em>. Jakarta: Kencana." }
+      ],
+      "Model": [
+        { tag: "Model Tyler", text: "Tyler, R. W. (1949/2013). <em>Basic Principles of Curriculum and Instruction</em>. University of Chicago Press." },
+        { tag: "Model Taba", text: "Taba, H. (1962). <em>Curriculum Development: Theory and Practice</em>. New York: Harcourt, Brace & World." },
+        { tag: "Model Wheeler & Oliva", text: "Oliva, P. F., & Gordon, W. R. (2013). <em>Developing the Curriculum</em> (8th ed.). Pearson; Wheeler, D. K. (1967). <em>Curriculum Process</em>. University of London Press." }
+      ],
+      "Sejarah": [
+        { tag: "Sejarah Nasional", text: "Alhamuddin. (2019). <em>Politik Kebijakan Pengembangan Kurikulum di Indonesia Sejak Zaman Kemerdekaan Hingga Reformasi (1947–2013)</em>. Jakarta: Prenadamedia Group." },
+        { tag: "Kurikulum Merdeka", text: "Kemendikbudristek. (2022). <em>Kajian Akademik Kurikulum untuk Pemulihan Pembelajaran</em>. Pusat Kurikulum dan Pembelajaran, BSKAP." },
+        { tag: "Evolusi Kebijakan", text: "Hidayat, S. (2017). <em>Pengembangan Kurikulum Baru</em>. Bandung: PT Remaja Rosdakarya." }
+      ],
+      "Evaluasi CIPP": [
+        { tag: "Model CIPP Primer", text: "Stufflebeam, D. L., & Zhang, G. (2017). <em>The CIPP Evaluation Model: How to Evaluate for Improvement and Accountability</em>. New York: Guilford Press." },
+        { tag: "Evaluasi Kurikulum", text: "Hasan, S. H. (2014). <em>Evaluasi Kurikulum</em>. Bandung: PT Remaja Rosdakarya." },
+        { tag: "Praktik Evaluasi", text: "Arikunto, S., & Jabar, C. S. A. (2018). <em>Evaluasi Program Pendidikan</em>. Jakarta: Bumi Aksara." }
+      ]
+    };
+
+    /* ================= DATA 33 VIDEO KURIKULUM & PEMBELAJARAN ================= */
+    const VIDEOS = [
+      {
+        id: "f-1KZpLX1PQ", kontenNo: 9, duration: "1:22", category: "Konsep & Prinsip",
+        title: "Konsep Perkembangan Kurikulum",
+        summary: "Perkembangan kurikulum merupakan proses perubahan dan penyempurnaan berkelanjutan dari waktu ke waktu agar tetap relevan dengan kebutuhan pendidikan serta perkembangan zaman, bukan sekadar mengganti kurikulum lama dengan yang baru.",
+        points: [
+          "Kurikulum bersifat dinamis mengikuti perubahan kebutuhan masyarakat.",
+          "Fokus utamanya memperbaiki dan menyempurnakan kualitas pembelajaran.",
+          "Menjaga keterkaitan antara materi belajar dengan tuntutan zaman."
+        ]
+      },
+      {
+        id: "IXZ13zdmNC0", kontenNo: 12, duration: "1:24", category: "Konsep & Prinsip",
+        title: "Alasan & Tujuan Pengembangan Kurikulum",
+        summary: "Menguraikan tiga alasan utama mengapa kurikulum perlu terus dikembangkan: menyesuaikan pendidikan dengan perkembangan zaman dan teknologi, memenuhi keberagaman kebutuhan peserta didik, serta mempersiapkan siswa menghadapi kehidupan bermasyarakat.",
+        points: [
+          "Adaptasi terhadap laju perkembangan ilmu pengetahuan dan teknologi.",
+          "Mengakomodasi keragaman potensi dan kemampuan peserta didik.",
+          "Mewujudkan pembelajaran yang efektif, bermakna, dan kontekstual."
+        ]
+      },
+      {
+        id: "qTBR9fuj-84", kontenNo: 27, duration: "1:52", category: "Konsep & Prinsip",
+        title: "Tahapan Proses Pengembangan Kurikulum",
+        summary: "Pengembangan kurikulum berjalan sebagai siklus berkelanjutan yang terdiri dari identifikasi kebutuhan peserta didik dan tantangan zaman, perancangan (tujuan, materi, metode, penilaian), penerapan di kelas, serta evaluasi untuk perbaikan terus-menerus.",
+        points: [
+          "Dimulai dari identifikasi kebutuhan belajar dan tuntutan zaman.",
+          "Perancangan mencakup tujuan, materi, metode, dan strategi penilaian.",
+          "Evaluasi menghasilkan umpan balik untuk penyempurnaan berkelanjutan."
+        ]
+      },
+      {
+        id: "4gGXEs4ysfM", kontenNo: 8, duration: "2:19", category: "Konsep & Prinsip",
+        title: "Prinsip Efektivitas Pengembangan Kurikulum",
+        summary: "Prinsip efektivitas menekankan bahwa kurikulum tidak cukup baik di atas kertas, melainkan harus mencapai tujuan pembelajaran secara optimal melalui efektivitas guru, peserta didik, proses pembelajaran, dan hasil belajar.",
+        points: [
+          "Efektivitas guru dalam menjalankan skenario pembelajaran sesuai tujuan.",
+          "Efektivitas proses melalui pemilihan metode, media, dan aktivitas tepat.",
+          "Efektivitas hasil terlihat dari kompetensi nyata yang dikuasai siswa."
+        ]
+      },
+      {
+        id: "HN153Lx0zrI", kontenNo: 11, duration: "1:29", category: "Konsep & Prinsip",
+        title: "Prinsip Efisiensi dalam Kurikulum",
+        summary: "Prinsip efisiensi berfokus pada pemanfaatan waktu, tenaga, biaya, dan sumber daya secara optimal tanpa pemborosan agar hasil belajar maksimal—bukan berarti memendekkan proses belajar secara asal.",
+        points: [
+          "Guru dapat memanfaatkan media sederhana atau video digital yang praktis.",
+          "Siswa menerapkannya lewat jadwal belajar dan pencatatan poin penting.",
+          "Hasil maksimal dicapai dengan alokasi sumber daya yang proporsional."
+        ]
+      },
+      {
+        id: "Uk2LnvRBR5o", kontenNo: 33, duration: "0:30", category: "Konsep & Prinsip",
+        title: "Prinsip Konsistensi Kurikulum",
+        summary: "Prinsip konsistensi menekankan kesesuaian dan kesinambungan antara tujuan pembelajaran, metode, materi yang diajarkan guru, serta instrumen evaluasi/ujian agar seluruh komponen berjalan selaras.",
+        points: [
+          "Keselarasan antara tujuan, materi ajar, metode, dan asesmen.",
+          "Soal ujian harus mengukur kompetensi yang benar-benar diajarkan.",
+          "Mencegah ketimpangan antara rencana kurikulum dan pelaksanaan kelas."
+        ]
+      },
+      {
+        id: "XtegyIKI_ao", kontenNo: 17, duration: "1:27", category: "Landasan",
+        title: "Landasan Filosofis Kurikulum",
+        summary: "Landasan filosofis menjadi fondasi ideologi dan nilai yang menentukan tujuan pendidikan serta cara siswa belajar. Dibahas empat aliran utama: progresivisme, esensialisme, perenialisme, dan rekonstruksionisme.",
+        points: [
+          "Progresivisme: menekankan pengalaman dan partisipasi aktif siswa.",
+          "Esensialisme & Perenialisme: penguasaan ilmu fundamental dan nilai abadi.",
+          "Rekonstruksionisme: menyiapkan siswa sebagai agen perubahan sosial."
+        ]
+      },
+      {
+        id: "251QDmLvXOU", kontenNo: 23, duration: "1:52", category: "Landasan",
+        title: "Landasan Psikologis Kurikulum",
+        summary: "Landasan psikologis memastikan pembelajaran memahami peserta didik sebagai individu yang memiliki tahap perkembangan, gaya belajar, motivasi, minat, dan kondisi emosi yang berbeda-beda.",
+        points: [
+          "Materi dan metode disesuaikan dengan tahap perkembangan kognitif siswa.",
+          "Motivasi belajar tumbuh kuat ketika tujuan belajar jelas dan bermakna.",
+          "Emosi serta minat memengaruhi kualitas penyerapan informasi."
+        ]
+      },
+      {
+        id: "DgVQP2tQYs4", kontenNo: 24, duration: "1:28", category: "Landasan",
+        title: "Landasan Sosiologis Kurikulum",
+        summary: "Landasan sosiologis menuntut kurikulum relevan dengan kehidupan masyarakat dan lingkungan sosial, memperhatikan kebutuhan dan ekspektasi masyarakat, perkembangan teknologi (termasuk AI), serta keberagaman budaya.",
+        points: [
+          "Menjembatani materi kelas dengan realitas kehidupan sosial.",
+          "Responsif terhadap kemajuan internet, gawai, dan kecerdasan buatan.",
+          "Menghargai dan mengakomodasi keberagaman budaya masyarakat."
+        ]
+      },
+      {
+        id: "Y5wJ24krcv8", kontenNo: 29, duration: "1:37", category: "Landasan",
+        title: "Landasan IPTEK dalam Kurikulum",
+        summary: "Landasan ilmu pengetahuan dan teknologi memastikan keterampilan siswa tetap relevan di era industri digital, misalnya melalui pendekatan STEM dan pemanfaatan perangkat lunak seperti GeoGebra untuk memvisualisasikan konsep bangun ruang.",
+        points: [
+          "Mencegah kesenjangan keterampilan lulusan dengan dunia digital.",
+          "Integrasi STEM (Science, Technology, Engineering, Mathematics).",
+          "Contoh praktis: eksplorasi visual bangun ruang menggunakan GeoGebra."
+        ]
+      },
+      {
+        id: "ETMlS4LybHc", kontenNo: 16, duration: "1:57", category: "Komponen",
+        title: "Komponen Tujuan dalam Kurikulum",
+        summary: "Komponen tujuan memberi arah bagi seluruh proses pendidikan, mencakup nilai otonomi, kesetaraan, dan survival, tujuan pendidikan nasional (UU No. 20 Tahun 2003), serta tiga tingkatan: aims, goals, dan objectives.",
+        points: [
+          "Aims: tujuan jangka panjang terkait nilai kehidupan secara umum.",
+          "Goals: tujuan jangka menengah sesuai jenjang (SD, SMP, SMA).",
+          "Objectives: tujuan jangka pendek spesifik yang dicapai di kelas."
+        ]
+      },
+      {
+        id: "qSlYQXYZBDk", kontenNo: 25, duration: "1:03", category: "Komponen",
+        title: "Komponen Tujuan Pembelajaran",
+        summary: "Tujuan pembelajaran menjadi target terarah bagi guru dan siswa dalam merancang kegiatan kelas, mencakup tiga ranah kompetensi utama: kognitif (pengetahuan), afektif (sikap dan nilai), serta psikomotorik (keterampilan).",
+        points: [
+          "Ranah kognitif: penguasaan pengetahuan dan kemampuan berpikir.",
+          "Ranah afektif: pembentukan sikap, karakter, dan internalisasi nilai.",
+          "Ranah psikomotorik: keterampilan praktik dan unjuk kerja siswa."
+        ]
+      },
+      {
+        id: "HLp-S7IOGRk", kontenNo: 7, duration: "1:24", category: "Komponen",
+        title: "Komponen Isi & Pengalaman Belajar Kurikulum",
+        summary: "Komponen isi merupakan pengalaman belajar terstruktur yang dirancang untuk mencapai tujuan. Kegagalan pembelajaran sering terjadi bila siswa hanya dilatih menghafal langkah soal tanpa memahami prinsip umum struktur materinya.",
+        points: [
+          "Kurikulum adalah rencana pengalaman belajar, bukan sekadar ganti kebijakan.",
+          "Penguasaan prinsip umum jauh lebih kuat daripada hafalan langkah teknis.",
+          "Kompetensi pendidik menentukan kedalaman struktur materi yang diajarkan."
+        ]
+      },
+      {
+        id: "PNL2qZE0dvk", kontenNo: 1, duration: "2:23", category: "Komponen",
+        title: "Komponen Siswa dalam Kurikulum",
+        summary: "Siswa adalah pemeran utama belajar dengan kecerdasan, emosi, dan gaya belajar yang unik (analogi sepatu satu ukuran). Pembelajaran harus bergeser ke student-centered dengan bahan ajar variatif untuk mengoptimalkan bakat dan minat.",
+        points: [
+          "Setiap siswa unik sehingga pendekatan satu pola untuk semua tidak efektif.",
+          "Guru menyediakan alternatif bahan ajar sesuai kebutuhan belajar siswa.",
+          "Kurikulum menjadi ruang kebebasan untuk potensi terbaik peserta didik."
+        ]
+      },
+      {
+        id: "ZwxCVvxcrVY", kontenNo: 22, duration: "1:07", category: "Komponen",
+        title: "Komponen Evaluasi Kurikulum",
+        summary: "Komponen evaluasi menilai apakah kurikulum berjalan baik dan mencapai tujuannya melalui dua fokus utama: evaluasi hasil/produk (ketercapaian belajar siswa) dan evaluasi proses (keaktifan, ketertiban, dan kesesuaian rencana).",
+        points: [
+          "Evaluasi hasil/produk: mengukur penguasaan target (mis. penyelesaian soal).",
+          "Evaluasi proses: memantau jalannya interaksi dan kesesuaian rencana.",
+          "Keduanya saling melengkapi untuk gambaran keberhasilan yang utuh."
+        ]
+      },
+      {
+        id: "s21fZFqhjyc", kontenNo: 31, duration: "1:35", category: "Model",
+        title: "Model Pengembangan Kurikulum Tyler",
+        summary: "Model Ralph Tyler berorientasi pada tujuan dengan empat tahapan sistematis: menentukan tujuan, memilih pengalaman belajar, mengorganisasikan pengalaman belajar, dan evaluasi. Kelebihannya sederhana; kekurangannya cenderung linear.",
+        points: [
+          "4 tahap utama: tujuan, pengalaman belajar, pengorganisasian, evaluasi.",
+          "Kelebihan: sangat terstruktur, jelas, dan mudah dipahami.",
+          "Kekurangan: bersifat linear dan terlalu terpaku pada tujuan awal."
+        ]
+      },
+      {
+        id: "7_aWLQWGR88", kontenNo: 20, duration: "0:59", category: "Model",
+        title: "Tiga Kriteria Pengorganisasian Kurikulum",
+        summary: "Menguraikan tiga prinsip pengorganisasian pengalaman belajar agar efektif: continuity (berkesinambungan), sequence (berurutan dari mudah ke kompleks), dan integration (keterpaduan antarbidang ilmu).",
+        points: [
+          "Continuity: pengulangan dan pendalaman materi esensial antarjenjang.",
+          "Sequence: penyusunan bertahap dari konsep sederhana menuju kompleks.",
+          "Integration: menghubungkan pengetahuan lintas mata pelajaran."
+        ]
+      },
+      {
+        id: "ZNBA3X90btc", kontenNo: 6, duration: "1:44", category: "Model",
+        title: "Model Kurikulum Hilda Taba (Inverted Curriculum)",
+        summary: "Model bottom-up yang dimulai langsung dari guru melalui diagnosis kebutuhan, rumusan tujuan, materi, aktivitas, dan evaluasi, lalu diuji coba pada sampel kecil sebelum diterapkan luas. Realistis namun menuntut kompetensi guru tinggi.",
+        points: [
+          "Bersifat terbalik (bottom-up): guru menjadi inisiator utama kurikulum.",
+          "Wajib melalui uji coba skala kecil sebelum disebarluaskan.",
+          "Tantangan utamanya membutuhkan waktu lama dan kompetensi guru tinggi."
+        ]
+      },
+      {
+        id: "HumzCAKVPYw", kontenNo: 3, duration: "2:01", category: "Model",
+        title: "Model Pengembangan Kurikulum Wheeler",
+        summary: "Model siklus D.K. Wheeler menekankan lima tahap saling berkaitan—tujuan, pengalaman belajar, isi kurikulum, pengorganisasian, dan evaluasi—sehingga hasil evaluasi langsung dipakai memperbaiki tahap sebelumnya.",
+        points: [
+          "Berbentuk siklus (bukan garis lurus) agar perbaikan selalu terbuka.",
+          "Memisahkan langkah pemilihan pengalaman belajar dan isi kurikulum.",
+          "Contoh penerapan: observasi masalah lingkungan dan solusinya."
+        ]
+      },
+      {
+        id: "qGyB7MmkelM", kontenNo: 18, duration: "1:40", category: "Model",
+        title: "Model Pengembangan Kurikulum Oliva",
+        summary: "Model komprehensif Peter Franklin Oliva menghubungkan perencanaan kurikulum dengan pembelajaran di kelas secara sistematis mulai dari analisis kebutuhan siswa dan masyarakat, filosofi pendidikan, tujuan, materi, strategi, hingga evaluasi.",
+        points: [
+          "Mengintegrasikan dimensi perencanaan kurikulum dan implementasi kelas.",
+          "Berangkat dari kebutuhan siswa, masyarakat, serta filosofi pendidikan.",
+          "Menyediakan mekanisme umpan balik untuk perbaikan terus-menerus."
+        ]
+      },
+      {
+        id: "U-fq6mZxt9g", kontenNo: 15, duration: "1:18", category: "Sejarah",
+        title: "Kurikulum 1947 (Rencana Pelajaran 1947)",
+        summary: "Kurikulum pertama setelah Indonesia merdeka yang lebih menekankan pendidikan karakter, semangat kebangsaan, dan pembentukan sikap warga negara selain pengetahuan, meski pelaksanaannya terbatas kondisi awal kemerdekaan.",
+        points: [
+          "Dikenal dengan nama Rencana Pelajaran 1947.",
+          "Berfokus pada watak, kesadaran bernegara, dan jati diri bangsa.",
+          "Menjadi tonggak awal sistem pendidikan nasional pascakemerdekaan."
+        ]
+      },
+      {
+        id: "u4XH3C2nbts", kontenNo: 14, duration: "1:14", category: "Sejarah",
+        title: "Kurikulum 1952 (Rencana Pelajaran Terurai)",
+        summary: "Penyempurnaan Kurikulum 1947 dengan rincian tujuan, materi, dan kegiatan belajar yang lebih jelas dan terstruktur untuk setiap mata pelajaran, serta mulai diarahkan pada kehidupan sehari-hari masyarakat.",
+        points: [
+          "Dikenal sebagai Rencana Pelajaran Terurai 1952.",
+          "Setiap mata pelajaran memiliki silabus dan rincian materi lebih tegas.",
+          "Pembelajaran dikaitkan dengan konteks kehidupan sehari-hari."
+        ]
+      },
+      {
+        id: "Q4mYBN2XeMI", kontenNo: 21, duration: "1:26", category: "Sejarah",
+        title: "Kurikulum 1975 (Sistem Satuan Pelajaran)",
+        summary: "Kurikulum yang berorientasi kuat pada tujuan pembelajaran terstruktur sejak awal, ditandai panduan mengajar sistematis bagi guru (PPSI/satuan pelajaran), materi terorganisasi rapi, dan perencanaan target hasil akhir yang jelas.",
+        points: [
+          "Dikenal dengan pendekatan Sistem Satuan Pelajaran.",
+          "Guru memiliki panduan langkah mengajar yang sangat sistematis.",
+          "Menekankan efisiensi dan keterukuran pencapaian tujuan."
+        ]
+      },
+      {
+        id: "aOAADyOxP9k", kontenNo: 30, duration: "1:55", category: "Sejarah",
+        title: "Kurikulum 1984 (CBSA – Cara Belajar Siswa Aktif)",
+        summary: "Penyempurnaan Kurikulum 1975 yang menempatkan siswa sebagai subjek aktif melalui diskusi, pengamatan, dan praktik langsung untuk menumbuhkan kreativitas dan daya pikir, sementara guru berperan sebagai fasilitator.",
+        points: [
+          "Mengenalkan konsep CBSA (Cara Belajar Siswa Aktif).",
+          "Siswa menemukan pengetahuan melalui pengalaman belajar langsung.",
+          "Guru bergeser dari penceramah tunggal menjadi pembimbing/fasilitator."
+        ]
+      },
+      {
+        id: "rQn17lOozMg", kontenNo: 26, duration: "1:29", category: "Sejarah",
+        title: "Kurikulum 2004 (KBK – Berbasis Kompetensi)",
+        summary: "Menandai pergeseran dari sekadar penguasaan hafalan materi menuju penguasaan kompetensi siswa yang memadukan pengetahuan, keterampilan, sikap, serta kemampuan menerapkan konsep untuk memecahkan masalah nyata.",
+        points: [
+          "Fokus pada capaian kompetensi nyata, bukan hafalan rumus semata.",
+          "Contoh matematika: menggunakan rumus untuk menyelesaikan masalah.",
+          "Mendorong pembelajaran aktif dengan guru sebagai fasilitator."
+        ]
+      },
+      {
+        id: "1QgDyOmJJFE", kontenNo: 13, duration: "1:27", category: "Sejarah",
+        title: "Kurikulum 2013 (K-13)",
+        summary: "Menekankan keseimbangan kompetensi sikap, pengetahuan, dan keterampilan melalui pendekatan saintifik 5M (mengamati, menanya, mencoba, menalar, mengomunikasikan) dengan penilaian menyeluruh pada ketiga ranah tersebut.",
+        points: [
+          "Keseimbangan aspek sikap, pengetahuan, dan keterampilan.",
+          "Ciri khas pendekatan saintifik 5M yang mendorong keaktifan siswa.",
+          "Penilaian autentik mencakup ketiga ranah kompetensi."
+        ]
+      },
+      {
+        id: "afkWQNtOWrs", kontenNo: 4, duration: "1:59", category: "Sejarah",
+        title: "Kurikulum Merdeka",
+        summary: "Mulai diterapkan tahun 2022 dengan menekankan fleksibilitas sesuai kebutuhan dan kemampuan siswa, fokus pada materi esensial untuk pemahaman mendalam, ruang minat-bakat, serta pembelajaran berbasis proyek.",
+        points: [
+          "Pembelajaran terdiferensiasi sesuai kebutuhan dan kesiapan siswa.",
+          "Fokus pada konsep esensial sehingga belajar lebih mendalam.",
+          "Pembelajaran proyek melatih kreativitas, kolaborasi, dan pemecahan masalah."
+        ]
+      },
+      {
+        id: "cvvDGUbcOg8", kontenNo: 2, duration: "1:21", category: "Evaluasi CIPP",
+        title: "Evaluasi Konteks (Context) – Model CIPP",
+        summary: "Memperkenalkan empat komponen model CIPP (Context, Input, Process, Product) dengan fokus pada evaluasi konteks untuk memetakan kebutuhan, masalah, kondisi lingkungan, dan tujuan sekolah sebelum kurikulum diterapkan.",
+        points: [
+          "Kurikulum baru tidak bisa diterapkan tanpa memahami kondisi sekolah.",
+          "Evaluasi konteks mengidentifikasi kebutuhan nyata dan masalah awal.",
+          "Menjadi dasar penyesuaian tujuan program agar tepat sasaran."
+        ]
+      },
+      {
+        id: "0jSpqymSWZk", kontenNo: 5, duration: "2:03", category: "Evaluasi CIPP",
+        title: "Studi Kasus Evaluasi Konteks (CIPP)",
+        summary: "Mengilustrasikan kasus siswa yang bingung memahami materi untuk menunjukkan bahwa kesulitan belajar tidak langsung berarti kurikulum gagal—melainkan perlu dicek dulu kesesuaian konteks siswa, kondisi sekolah, dan akar masalahnya.",
+        points: [
+          "Jangan menilai keberhasilan kurikulum hanya dari hasil akhir semata.",
+          "Periksa kesesuaian tujuan kurikulum dengan kondisi siswa dan sekolah.",
+          "Tentukan masalah prioritas yang perlu dijawab oleh kurikulum."
+        ]
+      },
+      {
+        id: "MtM5TuttOSQ", kontenNo: 10, duration: "2:00", category: "Evaluasi CIPP",
+        title: "Evaluasi Input (Input Evaluation) – Model CIPP",
+        summary: "Menjelaskan fungsi evaluasi kurikulum dalam menemukan kelebihan dan kekurangan program, khususnya evaluasi input untuk memeriksa kesiapan sumber daya dan strategi (guru, sarana prasarana, bahan ajar) sebelum implementasi.",
+        points: [
+          "Dilakukan sebelum kurikulum dijalankan secara penuh.",
+          "Menilai kesiapan guru, fasilitas, bahan, serta sumber belajar.",
+          "Memastikan seluruh komponen pendukung siap berjalan efektif."
+        ]
+      },
+      {
+        id: "pD0F9-X5Vv0", kontenNo: 28, duration: "1:49", category: "Evaluasi CIPP",
+        title: "5 Aspek Kesiapan Evaluasi Input (CIPP)",
+        summary: "Dengan analogi memeriksa 'bekal' sebelum bepergian, video ini merinci lima aspek evaluasi input: kesiapan guru, ketersediaan bahan ajar (buku/modul/LKPD), sarana prasarana, sumber belajar, dan strategi pelaksanaan.",
+        points: [
+          "Cek kesiapan guru memahami dan menerapkan kurikulum baru.",
+          "Pastikan ketersediaan modul, LKPD, media, kelas, dan akses internet.",
+          "Evaluasi kecukupan strategi pelaksanaan agar target realistis."
+        ]
+      },
+      {
+        id: "t0Tj-N3LMXg", kontenNo: 19, duration: "2:20", category: "Evaluasi CIPP",
+        title: "Evaluasi Proses (Process Evaluation) – Model CIPP",
+        summary: "Penurunan nilai siswa belum tentu menandakan kegagalan kurikulum tanpa melihat prosesnya. Evaluasi proses memantau kesesuaian pelaksanaan dengan rencana, metode, waktu, keterlibatan siswa, serta hambatan selama belajar berlangsung.",
+        points: [
+          "Fokus pada bagaimana pembelajaran berjalan secara nyata di kelas.",
+          "Mengidentifikasi hambatan sejak dini agar perbaikan bisa segera dilakukan.",
+          "Bertujuan memperbaiki proses, bukan mencari siapa yang salah."
+        ]
+      },
+      {
+        id: "TQIXlv5VeVE", kontenNo: 32, duration: "1:47", category: "Evaluasi CIPP",
+        title: "Evaluasi Produk (Product Evaluation) – Model CIPP",
+        summary: "Tahap akhir evaluasi CIPP untuk menilai keberhasilan kurikulum secara menyeluruh melalui empat dimensi: ketercapaian tujuan awal, hasil belajar (tugas/proyek), kompetensi non-akademik (berpikir kritis & kerja sama), serta dampaknya.",
+        points: [
+          "Tidak hanya melihat angka nilai ujian, tapi juga hasil proyek.",
+          "Menilai kompetensi berpikir kritis, kolaborasi, dan sosial.",
+          "Mengukur dampak serta manfaat jangka panjang penerapan kurikulum."
+        ]
+      }
+    ];
+
+    /* ================= DATA 30 SOAL QUIZ (5 SOAL PER KATEGORI) ================= */
+    const QUIZ_DATA = [
+      // --- KELOMPOK 1: KONSEP, PRINSIP & PROSES (1–5) ---
+      {
+        cat: "Konsep & Prinsip",
+        q: "Hakikat perkembangan kurikulum dalam dunia pendidikan yang paling tepat adalah...",
+        opts: [
+          "Mengganti seluruh buku pelajaran setiap tahun ajaran baru",
+          "Proses perubahan dan penyempurnaan berkelanjutan agar tetap relevan dengan kebutuhan pendidikan dan zaman",
+          "Penghapusan seluruh prinsip kurikulum lama tanpa evaluasi",
+          "Kebijakan administratif yang semata-mata mengikuti pergantian pejabat"
+        ],
+        ans: 1,
+        exp: "Perkembangan kurikulum bukan sekadar mengganti yang lama dengan yang baru, melainkan proses perbaikan dan penyempurnaan berkelanjutan agar relevan dengan kebutuhan pendidikan dan zaman."
+      },
+      {
+        cat: "Konsep & Prinsip",
+        q: "Berikut ini yang BUKAN merupakan alasan utama mengapa kurikulum perlu terus dikembangkan adalah...",
+        opts: [
+          "Menyesuaikan pendidikan dengan perkembangan zaman dan teknologi",
+          "Memenuhi kebutuhan serta keragaman kemampuan peserta didik",
+          "Membantu peserta didik siap menghadapi kehidupan bermasyarakat",
+          "Menyeragamkan seluruh minat dan bakat siswa menjadi satu kompetensi tunggal"
+        ],
+        ans: 3,
+        exp: "Kurikulum dikembangkan justru untuk mengakomodasi perbedaan kebutuhan dan potensi peserta didik, bukan menyeragamkannya."
+      },
+      {
+        cat: "Konsep & Prinsip",
+        q: "Urutan siklus tahapan umum dalam proses pengembangan kurikulum yang benar adalah...",
+        opts: [
+          "Penerapan → Perancangan → Identifikasi kebutuhan → Evaluasi",
+          "Identifikasi kebutuhan → Perancangan → Penerapan → Evaluasi dan perbaikan",
+          "Evaluasi → Penerapan → Identifikasi kebutuhan → Perancangan",
+          "Perancangan → Evaluasi → Identifikasi kebutuhan → Penerapan"
+        ],
+        ans: 1,
+        exp: "Proses pengembangan kurikulum dimulai dari identifikasi kebutuhan, dilanjutkan perancangan, penerapan di kelas, lalu evaluasi untuk perbaikan berkelanjutan."
+      },
+      {
+        cat: "Konsep & Prinsip",
+        q: "Guru memanfaatkan video digital dan media sederhana agar waktu, tenaga, serta biaya belajar digunakan secara optimal tanpa pemborosan. Hal ini mencerminkan prinsip...",
+        opts: [
+          "Prinsip Efisiensi",
+          "Prinsip Konsistensi",
+          "Prinsip Perenialisme",
+          "Prinsip Kontinuitas"
+        ],
+        ans: 0,
+        exp: "Prinsip efisiensi berfokus pada pemanfaatan waktu, tenaga, biaya, dan sumber daya sebaik mungkin untuk menghasilkan pembelajaran yang maksimal."
+      },
+      {
+        cat: "Konsep & Prinsip",
+        q: "Keselarasan dan kesinambungan antara tujuan pembelajaran, materi yang diajarkan guru, metode, serta soal ujian yang diberikan kepada siswa disebut prinsip...",
+        opts: [
+          "Prinsip Fleksibilitas",
+          "Prinsip Efektivitas",
+          "Prinsip Konsistensi",
+          "Prinsip Integrasi"
+        ],
+        ans: 2,
+        exp: "Prinsip konsistensi memastikan tujuan, materi, metode, dan instrumen ujian saling sesuai sehingga pembelajaran berjalan selaras."
+      },
+
+      // --- KELOMPOK 2: LANDASAN KURIKULUM (6–10) ---
+      {
+        cat: "Landasan Kurikulum",
+        q: "Aliran filsafat pendidikan dalam landasan filosofis yang menekankan pengalaman belajar langsung dan partisipasi aktif siswa adalah...",
+        opts: [
+          "Esensialisme",
+          "Perenialisme",
+          "Progresivisme",
+          "Behaviorisme"
+        ],
+        ans: 2,
+        exp: "Progresivisme menekankan pengalaman belajar dan peran aktif peserta didik dalam mengikuti proses pembelajaran."
+      },
+      {
+        cat: "Landasan Kurikulum",
+        q: "Aliran filsafat yang memandang pendidikan sebagai sarana mempersiapkan peserta didik menjadi agen perubahan sosial disebut...",
+        opts: [
+          "Perenialisme",
+          "Rekonstruksionisme",
+          "Esensialisme",
+          "Naturalisme"
+        ],
+        ans: 1,
+        exp: "Rekonstruksionisme menekankan perubahan sosial dan peran pendidikan dalam menyiapkan siswa sebagai agen perubahan."
+      },
+      {
+        cat: "Landasan Kurikulum",
+        q: "Ketika guru menyesuaikan metode belajar dengan tahap perkembangan, motivasi, minat, dan emosi siswa yang berbeda-beda, guru sedang menerapkan...",
+        opts: [
+          "Landasan Sosiologis",
+          "Landasan IPTEK",
+          "Landasan Psikologis",
+          "Landasan Yuridis"
+        ],
+        ans: 2,
+        exp: "Landasan psikologis mempertimbangkan kondisi perkembangan, cara berpikir, motivasi, minat, dan emosi peserta didik sebagai individu."
+      },
+      {
+        cat: "Landasan Kurikulum",
+        q: "Tiga aspek utama yang diperhatikan dalam landasan sosiologis pengembangan kurikulum adalah...",
+        opts: [
+          "Kognitif, afektif, dan psikomotorik",
+          "Kebutuhan masyarakat, perkembangan teknologi, dan keberagaman budaya",
+          "Tujuan, isi, dan evaluasi",
+          "Aims, goals, dan objectives"
+        ],
+        ans: 1,
+        exp: "Landasan sosiologis menuntut kurikulum relevan dengan kebutuhan/ekspektasi masyarakat, perkembangan teknologi (seperti internet dan AI), serta keberagaman budaya."
+      },
+      {
+        cat: "Landasan Kurikulum",
+        q: "Pemanfaatan perangkat lunak GeoGebra untuk memvisualisasikan bangun ruang sebagai pengganti hafalan rumus semata mencerminkan penerapan...",
+        opts: [
+          "Landasan Filosofis",
+          "Landasan Historis",
+          "Landasan IPTEK (termasuk STEM)",
+          "Landasan Psikologis"
+        ],
+        ans: 2,
+        exp: "Landasan IPTEK (termasuk integrasi STEM) memastikan pembelajaran adaptif terhadap perkembangan sains dan teknologi digital."
+      },
+
+      // --- KELOMPOK 3: KOMPONEN KURIKULUM (11–15) ---
+      {
+        cat: "Komponen Kurikulum",
+        q: "Dalam tiga tingkatan komponen tujuan kurikulum, tujuan jangka pendek yang dirumuskan spesifik dan dicapai langsung dalam pembelajaran di kelas disebut...",
+        opts: [
+          "Aims",
+          "Goals",
+          "Objectives",
+          "Values"
+        ],
+        ans: 2,
+        exp: "Aims adalah tujuan jangka panjang (nilai hidup), Goals tujuan jangka menengah sesuai jenjang (SD–SMA), dan Objectives tujuan jangka pendek spesifik di kelas."
+      },
+      {
+        cat: "Komponen Kurikulum",
+        q: "Rumusan tujuan pembelajaran umumnya memuat tiga ranah kompetensi yang harus dikuasai siswa, yaitu...",
+        opts: [
+          "Otonomi, kesetaraan, dan survival",
+          "Kognitif, afektif, dan psikomotorik",
+          "Konteks, input, dan produk",
+          "Kontinuitas, urutan, dan keterpaduan"
+        ],
+        ans: 1,
+        exp: "Tiga ranah kompetensi tujuan pembelajaran adalah kognitif (pengetahuan/berpikir), afektif (sikap/nilai), dan psikomotorik (keterampilan)."
+      },
+      {
+        cat: "Komponen Kurikulum",
+        q: "Mengapa pembelajaran matematika yang hanya melatih hafalan langkah mengerjakan soal tanpa mengajarkan prinsip umum materi sering mengalami kegagalan?",
+        opts: [
+          "Karena soal matematika tidak membutuhkan latihan sama sekali",
+          "Karena satu prinsip umum struktur materi sejatinya dapat memecahkan berbagai persoalan baru",
+          "Karena komponen isi tidak memerlukan peran pendidik yang kompeten",
+          "Karena evaluasi hasil lebih penting daripada pengalaman belajar"
+        ],
+        ans: 1,
+        exp: "Komponen isi kurikulum menekankan penguasaan prinsip umum dan struktur materi agar siswa mampu menyelesaikan beragam variasi masalah, bukan sekadar menghafal prosedur soal."
+      },
+      {
+        cat: "Komponen Kurikulum",
+        q: "Analogi 'memaksa seluruh siswa memakai sepatu berukuran sama' pada pembahasan komponen siswa menggambarkan pentingnya...",
+        opts: [
+          "Menyamakan standar cara belajar semua siswa agar adil",
+          "Pergeseran ke pembelajaran student-centered dengan bahan ajar yang variatif dan alternatif",
+          "Mengurangi jumlah mata pelajaran di kelas",
+          "Menyerahkan seluruh penilaian hanya kepada tes pilihan ganda"
+        ],
+        ans: 1,
+        exp: "Setiap siswa memiliki kecerdasan, emosi, dan cara belajar unik sehingga guru perlu menyajikan bahan ajar variatif berorientasi pada peserta didik (student-centered)."
+      },
+      {
+        cat: "Komponen Kurikulum",
+        q: "Dua fokus utama yang diperhatikan dalam komponen evaluasi kurikulum adalah...",
+        opts: [
+          "Evaluasi hasil/produk dan evaluasi proses",
+          "Evaluasi awal dan evaluasi akhir tahun",
+          "Evaluasi administrasi dan evaluasi anggaran",
+          "Evaluasi teori dan evaluasi hafalan"
+        ],
+        ans: 0,
+        exp: "Komponen evaluasi meninjau evaluasi hasil/produk (ketercapaian belajar siswa) sekaligus evaluasi proses (keaktifan, ketertiban, dan kesesuaian pelaksanaan dengan rencana)."
+      },
+
+      // --- KELOMPOK 4: MODEL PENGEMBANGAN KURIKULUM (16–20) ---
+      {
+        cat: "Model Pengembangan",
+        q: "Model pengembangan kurikulum Ralph Tyler memiliki empat tahapan sistematis yang berorientasi pada tujuan. Salah satu kelemahan utama model Tyler adalah...",
+        opts: [
+          "Terlalu rumit dan tidak terstruktur",
+          "Cenderung bersifat linear dan terlalu berfokus pada tujuan awal",
+          "Tidak memiliki tahap evaluasi pembelajaran",
+          "Hanya dapat diterapkan pada jenjang perguruan tinggi"
+        ],
+        ans: 1,
+        exp: "Model Tyler sederhana dan sistematis, namun kelemahannya adalah alurnya cenderung linear dan kurang fleksibel karena terlalu terpaku pada tujuan awal."
+      },
+      {
+        cat: "Model Pengembangan",
+        q: "Dalam tiga kriteria pengorganisasian kurikulum, menyusun materi secara bertahap dari yang mudah menuju yang lebih kompleks dan mendalam disebut...",
+        opts: [
+          "Continuity (Berkesinambungan)",
+          "Sequence (Berurutan)",
+          "Integration (Keterpaduan)",
+          "Consistency (Konsistensi)"
+        ],
+        ans: 1,
+        exp: "Sequence (berurutan) mengatur pengalaman belajar dari sederhana ke kompleks agar setiap kenaikan jenjang materinya makin mendalam."
+      },
+      {
+        cat: "Model Pengembangan",
+        q: "Mengapa model pengembangan kurikulum Hilda Taba sering disebut sebagai Inverted Curriculum (kurikulum terbalik)?",
+        opts: [
+          "Karena evaluasi dilakukan sebelum merumuskan tujuan",
+          "Karena disusun dari bawah ke atas (bottom-up) oleh guru, bukan dari pemerintah ke sekolah",
+          "Karena siswa menyusun sendiri seluruh peraturan nasional",
+          "Karena materi pelajaran diajarkan dari yang paling sulit ke yang termudah"
+        ],
+        ans: 1,
+        exp: "Model Hilda Taba bersifat bottom-up karena meyakini guru paling memahami kebutuhan siswa, lalu diuji coba pada sampel kecil sebelum diterapkan luas."
+      },
+      {
+        cat: "Model Pengembangan",
+        q: "Perbedaan mendasar model pengembangan kurikulum D.K. Wheeler dibandingkan model Tyler yang linear adalah...",
+        opts: [
+          "Model Wheeler berbentuk siklus lima tahap sehingga hasil evaluasi langsung digunakan untuk memperbaiki tahap sebelumnya",
+          "Model Wheeler menghapus tahap pemilihan pengalaman belajar",
+          "Model Wheeler hanya terdiri atas dua tahap utama",
+          "Model Wheeler tidak memerlukan rumusan tujuan pembelajaran"
+        ],
+        ans: 0,
+        exp: "Model Wheeler berbentuk siklus (tujuan, pengalaman belajar, isi kurikulum, pengorganisasian, dan evaluasi) agar perbaikan dapat terus dilakukan secara berulang."
+      },
+      {
+        cat: "Model Pengembangan",
+        q: "Model komprehensif yang dikembangkan oleh Peter Franklin Oliva dinilai sistematis karena...",
+        opts: [
+          "Menghilangkan tahap analisis kebutuhan masyarakat",
+          "Menghubungkan perencanaan kurikulum dengan proses pembelajaran di kelas disertai evaluasi untuk perbaikan berkelanjutan",
+          "Menetapkan satu metode ceramah untuk seluruh mata pelajaran",
+          "Berhenti sepenuhnya setelah tahap implementasi kelas selesai"
+        ],
+        ans: 1,
+        exp: "Model Oliva berangkat dari analisis kebutuhan siswa dan masyarakat serta filosofi pendidikan, lalu mengaitkan perencanaan kurikulum dengan strategi belajar dan evaluasi berkelanjutan."
+      },
+
+      // --- KELOMPOK 5: SEJARAH KURIKULUM INDONESIA (21–25) ---
+      {
+        cat: "Sejarah Kurikulum",
+        q: "Kurikulum pertama setelah Indonesia merdeka yang lebih menekankan pendidikan karakter, semangat kebangsaan, dan pembentukan sikap warga negara adalah...",
+        opts: [
+          "Kurikulum 1947 (Rencana Pelajaran 1947)",
+          "Kurikulum 1952 (Rencana Pelajaran Terurai)",
+          "Kurikulum 1975 (Sistem Satuan Pelajaran)",
+          "Kurikulum 1984 (CBSA)"
+        ],
+        ans: 0,
+        exp: "Kurikulum 1947 (Rencana Pelajaran 1947) merupakan kurikulum perdana pascakemerdekaan yang berfokus pada pembentukan watak dan kesadaran berbangsa."
+      },
+      {
+        cat: "Sejarah Kurikulum",
+        q: "Ciri khas utama Kurikulum 1952 (Rencana Pelajaran Terurai) sebagai penyempurnaan Kurikulum 1947 adalah...",
+        opts: [
+          "Penerapan pendekatan saintifik 5M di semua mata pelajaran",
+          "Setiap mata pelajaran memiliki tujuan, materi, dan kegiatan yang lebih terperinci serta diarahkan ke kehidupan sehari-hari",
+          "Penggunaan pembelajaran berbasis proyek sebagai syarat kelulusan",
+          "Penghapusan seluruh mata pelajaran berbasis pengetahuan umum"
+        ],
+        ans: 1,
+        exp: "Kurikulum 1952 memperinci tujuan, materi, dan kegiatan tiap mata pelajaran serta mulai menghubungkannya dengan kehidupan sehari-hari masyarakat."
+      },
+      {
+        cat: "Sejarah Kurikulum",
+        q: "Kurikulum 1984 dikenal luas melalui pendekatan CBSA (Cara Belajar Siswa Aktif). Dalam pendekatan ini, peran guru di kelas adalah...",
+        opts: [
+          "Menjadi satu-satunya sumber informasi melalui ceramah penuh",
+          "Tidak lagi diperlukan dalam proses pembelajaran siswa",
+          "Berperan sebagai pembimbing dan fasilitator yang mengarahkan siswa menemukan informasi",
+          "Hanya bertugas memeriksa kehadiran dan memberi nilai ujian akhir"
+        ],
+        ans: 2,
+        exp: "Dalam CBSA (Kurikulum 1984), siswa aktif berdiskusi, mengamati, dan praktik, sementara guru berperan penting sebagai pembimbing dan fasilitator."
+      },
+      {
+        cat: "Sejarah Kurikulum",
+        q: "Kurikulum 2004 (KBK) dan Kurikulum 2013 (K-13) memiliki benang merah penting, namun ciri khas utama yang menonjol pada Kurikulum 2013 adalah...",
+        opts: [
+          "Fokus pada hafalan rumus tanpa penerapan di kehidupan nyata",
+          "Penggunaan pendekatan saintifik 5M (mengamati, menanya, mencoba, menalar, mengomunikasikan) dan keseimbangan sikap, pengetahuan, keterampilan",
+          "Penerapan Sistem Satuan Pelajaran secara kaku",
+          "Penghapusan penilaian ranah sikap dalam rapor siswa"
+        ],
+        ans: 1,
+        exp: "Kurikulum 2013 menekankan keseimbangan sikap, pengetahuan, dan keterampilan melalui pendekatan saintifik 5M serta penilaian menyeluruh pada ketiga ranah."
+      },
+      {
+        cat: "Sejarah Kurikulum",
+        q: "Manakah pernyataan yang paling tepat menggambarkan karakteristik Kurikulum Merdeka (mulai 2022)?",
+        opts: [
+          "Siswa dibebaskan belajar tanpa arah dan tanpa bimbingan guru",
+          "Materi dipadatkan sebanyak mungkin agar seluruh topik selesai dalam satu semester",
+          "Fleksibel sesuai kebutuhan siswa, berfokus pada konsep esensial, memberi ruang minat-bakat, dan memanfaatkan pembelajaran berbasis proyek",
+          "Menggunakan satu metode seragam untuk semua kemampuan peserta didik"
+        ],
+        ans: 2,
+        exp: "Kurikulum Merdeka menghadirkan pembelajaran fleksibel yang fokus pada materi esensial serta kegiatan proyek untuk melatih kreativitas, kolaborasi, dan pemecahan masalah."
+      },
+
+      // --- KELOMPOK 6: EVALUASI MODEL CIPP (26–30) ---
+      {
+        cat: "Evaluasi CIPP",
+        q: "Empat komponen utama dalam model evaluasi kurikulum CIPP secara berurutan adalah...",
+        opts: [
+          "Content, Instruction, Practice, Performance",
+          "Context, Input, Process, Product",
+          "Concept, Implementation, Plan, Program",
+          "Criteria, Indicator, Procedure, Policy"
+        ],
+        ans: 1,
+        exp: "CIPP merupakan akronim dari Context (konteks), Input (masukan), Process (proses), dan Product (produk/hasil)."
+      },
+      {
+        cat: "Evaluasi CIPP",
+        q: "Sebelum sekolah menerapkan kurikulum baru, tim evaluator memetakan kebutuhan, masalah nyata, kondisi lingkungan sekolah, serta kesesuaian tujuan. Langkah ini termasuk...",
+        opts: [
+          "Context Evaluation",
+          "Input Evaluation",
+          "Process Evaluation",
+          "Product Evaluation"
+        ],
+        ans: 0,
+        exp: "Context Evaluation bertujuan mengetahui kebutuhan, masalah, kondisi lingkungan, dan tujuan sebelum suatu kurikulum diterapkan."
+      },
+      {
+        cat: "Evaluasi CIPP",
+        q: "Dalam analogi 'memeriksa bekal sebelum perjalanan' pada Input Evaluation, lima aspek kesiapan yang harus diperiksa adalah...",
+        opts: [
+          "Nilai ujian, nilai proyek, peringkat kelas, kehadiran, dan disiplin",
+          "Kesiapan guru, bahan ajar, sarana prasarana, sumber belajar, dan strategi pelaksanaan",
+          "Tujuan nasional, visi sekolah, sejarah kurikulum, filsafat, dan budaya",
+          "Motivasi siswa, emosi siswa, gaya belajar, minat, dan bakat"
+        ],
+        ans: 1,
+        exp: "Evaluasi input memeriksa kesiapan guru, bahan ajar (buku/modul/LKPD), sarana prasarana, sumber belajar, serta strategi pelaksanaan."
+      },
+      {
+        cat: "Evaluasi CIPP",
+        q: "Ketika banyak siswa masih kesulitan memahami materi matematika meski dosen sudah mengajar, evaluasi yang tepat untuk meninjau metode, waktu, keterlibatan siswa, dan hambatan selama kelas berlangsung adalah...",
+        opts: [
+          "Context Evaluation",
+          "Input Evaluation",
+          "Process Evaluation",
+          "Product Evaluation"
+        ],
+        ans: 2,
+        exp: "Process Evaluation memantau jalannya pelaksanaan pembelajaran untuk menemukan hambatan dan hal yang perlu segera diperbaiki, bukan mencari siapa yang salah."
+      },
+      {
+        cat: "Evaluasi CIPP",
+        q: "Empat dimensi yang dinilai pada tahap Product Evaluation (evaluasi produk) dalam model CIPP adalah...",
+        opts: [
+          "Ketercapaian tujuan awal, hasil belajar (tugas/proyek), kompetensi (berpikir kritis/kerja sama), dan dampak/manfaat",
+          "Hanya nilai ujian tengah semester dan ujian akhir semester",
+          "Ketersediaan gedung sekolah, jaringan internet, buku cetak, dan jumlah guru",
+          "Jumlah video yang diunggah, durasi belajar, jadwal kelas, dan daftar hadir"
+        ],
+        ans: 0,
+        exp: "Product Evaluation menilai keberhasilan secara utuh mencakup ketercapaian tujuan awal, hasil belajar, kompetensi non-akademik, serta dampak dan manfaatnya."
+      }
+    ];
+
+    /* ================= STATE & PERSISTENCE ================= */
+    let currentScreen = 'splash';
+    let screenHistory = ['splash'];
+    let activeCategory = 'Semua';
+    let filteredVideos = [...VIDEOS];
+    let currentSlideIdx = 0;
+    let activeSheetVideo = null;
+    let activeSheetTab = 'ringkasan';
+    let feedObserver = null;
+
+    let watchedSet = new Set(JSON.parse(localStorage.getItem('konkur_watched') || '[]'));
+    let bestQuizScore = localStorage.getItem('konkur_best_quiz');
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    /* ================= BOTTOM NAVIGATION RENDERER (ASET PNG ASLI) ================= */
+    function renderBottomNavs() {
+      const navHTML = (activeKey) => `
+        <nav class="bottom-nav-pill" aria-label="Navigasi Utama">
+          <button class="nav-btn ${activeKey === 'quiz' ? 'is-current' : ''}" onclick="goScreen('quiz')" title="Quiz">
+            <img class="nav-icon-img" src="quiz.png" alt="Quiz" />
+          </button>
+          <button class="nav-btn ${activeKey === 'capaian' ? 'is-current' : ''}" onclick="goScreen('capaian')" title="Capaian">
+            <img class="nav-icon-img" src="goal.png" alt="Capaian" />
+          </button>
+          <button class="nav-btn ${activeKey === 'menu' ? 'is-current' : ''}" onclick="goScreen('menu')" title="Menu Utama">
+            <img class="nav-icon-img" src="home.png" alt="Beranda" />
+          </button>
+          <button class="nav-btn ${activeKey === 'petunjuk' ? 'is-current' : ''}" onclick="goScreen('petunjuk')" title="Petunjuk">
+            <img class="nav-icon-img" src="guide.png" alt="Petunjuk" />
+          </button>
+          <button class="nav-btn" onclick="goBack()" title="Kembali">
+            <img class="nav-icon-img is-back" src="back.png" alt="Kembali" />
+          </button>
+        </nav>
+      `;
+      document.querySelectorAll('.bottom-nav-wrap').forEach(el => {
+        el.innerHTML = navHTML(el.dataset.nav);
+      });
+    }
+
+    /* ================= SCREEN NAVIGATION ================= */
+    function goScreen(target, pushHist = true) {
+      if (currentScreen === 'konten' && target !== 'konten') {
+        unloadAllPlayers();
+      }
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById('screen-' + target);
+      if (el) el.classList.add('active');
+      if (pushHist && target !== currentScreen) {
+        screenHistory.push(target);
+      }
+      currentScreen = target;
+      updateStatsUI();
+
+      if (target === 'konten') {
+        renderFeed();
+      } else if (target === 'quiz') {
+        initQuiz();
+      }
+    }
+
+    function goBack() {
+      if (screenHistory.length > 1) {
+        screenHistory.pop();
+        const prev = screenHistory[screenHistory.length - 1];
+        goScreen(prev, false);
+      } else if (currentScreen !== 'splash') {
+        goScreen('splash', false);
+      }
+    }
+
+    function updateStatsUI() {
+      const doneCount = watchedSet.size;
+      const pill = document.getElementById('menu-progress-pill');
+      if (pill) pill.textContent = `${doneCount} / ${VIDEOS.length}`;
+      const statW = document.getElementById('stat-watched');
+      if (statW) statW.textContent = `${doneCount} / ${VIDEOS.length}`;
+      const statQ = document.getElementById('stat-quiz');
+      if (statQ) statQ.textContent = bestQuizScore !== null ? `${bestQuizScore}` : '-';
+    }
+
+    /* ================= VIDEO FEED & CATEGORIES ================= */
+    function renderCategoryChips() {
+      const cats = ['Semua', 'Konsep & Prinsip', 'Landasan', 'Komponen', 'Model', 'Sejarah', 'Evaluasi CIPP'];
+      const strip = document.getElementById('cat-strip');
+      strip.innerHTML = cats.map(cat => {
+        const count = cat === 'Semua' ? VIDEOS.length : VIDEOS.filter(v => v.category === cat).length;
+        return `<button class="cat-chip ${cat === activeCategory ? 'active' : ''}" onclick="selectCategory('${cat}')">${cat} (${count})</button>`;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      filteredVideos = cat === 'Semua' ? [...VIDEOS] : VIDEOS.filter(v => v.category === cat);
+      currentSlideIdx = 0;
+      renderCategoryChips();
+      renderFeed();
+    }
+
+    function unloadAllPlayers() {
+      document.querySelectorAll('.player-stage iframe').forEach(f => f.remove());
+      document.querySelectorAll('.poster-layer').forEach(p => p.style.display = 'flex');
+    }
+
+    function mountPlayer(stageEl, videoId) {
+      if (!stageEl || stageEl.querySelector('iframe')) return;
+      const poster = stageEl.querySelector('.poster-layer');
+      if (poster) poster.style.display = 'none';
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      iframe.title = "Video Pembelajaran KonKur";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      stageEl.appendChild(iframe);
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('video-feed');
+      if (feedObserver) feedObserver.disconnect();
+      feed.innerHTML = '';
+
+      filteredVideos.forEach((v, idx) => {
+        const isDone = watchedSet.has(v.id);
+        const slide = document.createElement('article');
+        slide.className = 'video-slide';
+        slide.dataset.idx = idx;
+        slide.dataset.vid = v.id;
+        slide.innerHTML = `
+          <div class="player-stage">
+            <div class="poster-layer" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')" onclick="mountPlayer(this.parentElement, '${v.id}')">
+              <div class="play-circle-btn" aria-label="Putar Video">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="6,4 20,12 6,20"/></svg>
+              </div>
+              <span class="play-hint">Ketuk untuk memutar • ${v.duration}</span>
+            </div>
+
+            <div class="action-rail">
+              <button class="rail-btn" onclick="openInfoSheet('${v.id}', 'ringkasan')" title="Ringkasan">
+                <div class="rail-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16M4 10h16M4 15h11M4 20h8"/></svg>
+                </div>
+                <span class="rail-label">Ringkasan</span>
+              </button>
+              <button class="rail-btn ref-btn" onclick="openInfoSheet('${v.id}', 'referensi')" title="Referensi">
+                <div class="rail-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <span class="rail-label">Referensi</span>
+              </button>
+              <button class="rail-btn ${isDone ? 'done' : ''}" id="done-btn-${v.id}" onclick="toggleWatched('${v.id}')" title="Tandai Selesai">
+                <div class="rail-icon">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="rail-label">${isDone ? 'Selesai' : 'Tandai'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="slide-caption">
+            <div class="slide-badges">
+              <span class="badge-cat">${v.category}</span>
+              <span class="badge-num">Konten ${v.kontenNo} • ${v.duration}</span>
+            </div>
+            <h2 class="slide-title">${v.title}</h2>
+            <p class="slide-preview">${v.summary}</p>
+            <div class="slide-cta-row">
+              <button class="btn-sheet-open" onclick="openInfoSheet('${v.id}', 'ringkasan')">Ringkasan &amp; Referensi</button>
+              <a class="btn-yt-link" href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener">▶ YouTube</a>
+            </div>
+          </div>
+        `;
+        feed.appendChild(slide);
+      });
+
+      document.getElementById('feed-counter').textContent = `1 / ${filteredVideos.length}`;
+
+      feedObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const slide = entry.target;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+            currentSlideIdx = Number(slide.dataset.idx);
+            document.getElementById('feed-counter').textContent = `${currentSlideIdx + 1} / ${filteredVideos.length}`;
+          } else if (!entry.isIntersecting) {
+            const iframe = slide.querySelector('iframe');
+            if (iframe) iframe.remove();
+            const poster = slide.querySelector('.poster-layer');
+            if (poster) poster.style.display = 'flex';
+          }
+        });
+      }, { root: feed, threshold: [0.1, 0.65] });
+
+      feed.querySelectorAll('.video-slide').forEach(s => feedObserver.observe(s));
+      feed.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function toggleWatched(vid) {
+      if (watchedSet.has(vid)) {
+        watchedSet.delete(vid);
+      } else {
+        watchedSet.add(vid);
+      }
+      localStorage.setItem('konkur_watched', JSON.stringify([...watchedSet]));
+      const btn = document.getElementById('done-btn-' + vid);
+      if (btn) {
+        const done = watchedSet.has(vid);
+        btn.classList.toggle('done', done);
+        btn.querySelector('.rail-label').textContent = done ? 'Selesai' : 'Tandai';
+      }
+      updateStatsUI();
+    }
+
+    /* ================= RINGKASAN & REFERENSI SHEET ================= */
+    function openInfoSheet(vid, tab = 'ringkasan') {
+      activeSheetVideo = VIDEOS.find(v => v.id === vid);
+      if (!activeSheetVideo) return;
+      document.getElementById('sheet-kicker').textContent = `${activeSheetVideo.category.toUpperCase()} • KONTEN ${activeSheetVideo.kontenNo} (${activeSheetVideo.duration})`;
+      document.getElementById('sheet-title').textContent = activeSheetVideo.title;
+      switchSheetTab(tab);
+      document.getElementById('info-sheet').classList.add('open');
+    }
+
+    function switchSheetTab(tab) {
+      activeSheetTab = tab;
+      document.getElementById('tab-ringkasan').classList.toggle('active', tab === 'ringkasan');
+      document.getElementById('tab-referensi').classList.toggle('active', tab === 'referensi');
+      const box = document.getElementById('sheet-content');
+
+      if (tab === 'ringkasan') {
+        box.innerHTML = `
+          <div class="summary-box">
+            <h3>Intisari Materi</h3>
+            <p>${activeSheetVideo.summary}</p>
+          </div>
+          <div class="keypoint-box">
+            <h3>Poin Kunci Pembelajaran</h3>
+            <ul>
+              ${activeSheetVideo.points.map(p => `<li>${p}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      } else {
+        const refs = CATEGORY_REFS[activeSheetVideo.category] || [];
+        box.innerHTML = `
+          <div class="keypoint-box" style="margin-bottom:2px">
+            <h3 style="margin-bottom:2px">Referensi Terkait (${activeSheetVideo.category})</h3>
+            <p style="font-size:12px;color:var(--slate-muted)">Pustaka pendukung untuk memperdalam konsep pada video ini:</p>
+          </div>
+          ${refs.map(r => `
+            <div class="ref-card">
+              <span class="ref-tag">${r.tag}</span>
+              <p class="ref-text">${r.text}</p>
+            </div>
+          `).join('')}
+        `;
+      }
+    }
+
+    /* ================= PLAYLIST QUICK-JUMP DRAWER ================= */
+    function openPlaylistDrawer() {
+      document.getElementById('playlist-sheet-title').textContent = `Daftar Konten — ${activeCategory} (${filteredVideos.length})`;
+      const box = document.getElementById('playlist-content');
+      box.innerHTML = filteredVideos.map((v, i) => `
+        <button class="playlist-item ${i === currentSlideIdx ? 'active-item' : ''} ${watchedSet.has(v.id) ? 'watched' : ''}" onclick="jumpToSlide(${i})">
+          <div class="pl-idx">${watchedSet.has(v.id) ? '✓' : (i + 1)}</div>
+          <div class="pl-meta">
+            <div class="pl-title">${v.title}</div>
+            <div class="pl-sub">${v.category} • Konten ${v.kontenNo} • ${v.duration}</div>
+          </div>
+        </button>
+      `).join('');
+      document.getElementById('playlist-sheet').classList.add('open');
+    }
+
+    function jumpToSlide(idx) {
+      closeSheet('playlist-sheet');
+      const feed = document.getElementById('video-feed');
+      const target = feed.querySelector(`.video-slide[data-idx="${idx}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeSheet(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function closeSheetOnBackdrop(e, id) {
+      if (e.target.id === id) closeSheet(id);
+    }
+
+    /* ================= QUIZ ENGINE (30 SOAL, SKALA 0–100) ================= */
+    function calcQuizPoints() {
+      return Math.round((quizScore / QUIZ_DATA.length) * 100);
+    }
+
+    function initQuiz() {
+      quizIdx = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const total = QUIZ_DATA.length;
+      const currentPoints = calcQuizPoints();
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${currentPoints}`;
+      document.getElementById('quiz-progress-fill').style.width = `${(Math.min(quizIdx + 1, total) / total) * 100}%`;
+
+      const scrollBody = document.getElementById('quiz-scroll-body');
+      if (scrollBody) scrollBody.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (quizIdx >= total) {
+        const finalScore = calcQuizPoints();
+        if (bestQuizScore === null || finalScore > Number(bestQuizScore)) {
+          bestQuizScore = finalScore;
+          localStorage.setItem('konkur_best_quiz', String(finalScore));
+          updateStatsUI();
+        }
+        document.getElementById('quiz-kicker').textContent = 'HASIL EVALUASI';
+        document.getElementById('quiz-container').innerHTML = `
+          <div class="info-card accent-sage" style="text-align:center;padding:26px 20px">
+            <div style="font-size:44px;font-weight:800;color:var(--sage-dark);margin-bottom:6px">${finalScore}</div>
+            <h2 style="justify-content:center;font-size:17px">Benar ${quizScore} dari ${total} Soal</h2>
+            <p style="margin-top:8px">${finalScore >= 80 ? 'Luar biasa! Pemahaman Anda terhadap seluruh materi Kurikulum & Pembelajaran sudah sangat mantap.' : finalScore >= 60 ? 'Cukup baik! Ulas kembali beberapa Ringkasan Materi untuk menyempurnakan pemahaman Anda.' : 'Terus semangat! Tonton ulang video pada kategori yang masih keliru, lalu coba lagi.'}</p>
+            <button class="btn-primary-pill" onclick="initQuiz()">Ulangi Quiz (30 Soal)</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = QUIZ_DATA[quizIdx];
+      document.getElementById('quiz-kicker').textContent = `SOAL ${quizIdx + 1} DARI ${total}`;
+      document.getElementById('quiz-container').innerHTML = `
+        <div class="info-card">
+          <span class="quiz-cat-pill">${item.cat}</span>
+          <div class="quiz-q-text">${item.q}</div>
+          <div class="quiz-options">
+            ${item.opts.map((opt, i) => `
+              <button class="quiz-opt" id="qopt-${i}" onclick="answerQuiz(${i})">
+                <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <button class="btn-primary-pill" id="quiz-next-btn" onclick="nextQuiz()" disabled>
+            ${quizIdx === total - 1 ? 'Lihat Hasil Akhir' : 'Soal Berikutnya ›'}
+          </button>
+        </div>
+      `;
+    }
+
+    function answerQuiz(choice) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = QUIZ_DATA[quizIdx];
+      const chosenBtn = document.getElementById('qopt-' + choice);
+      const correctBtn = document.getElementById('qopt-' + item.ans);
+
+      if (choice === item.ans) {
+        quizScore++;
+        chosenBtn.classList.add('correct');
+      } else {
+        chosenBtn.classList.add('wrong');
+        correctBtn.classList.add('correct');
+      }
+
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${calcQuizPoints()}`;
+      const fb = document.getElementById('quiz-feedback');
+      fb.innerHTML = `<strong>Pembahasan:</strong> ${item.exp}`;
+      fb.style.display = 'block';
+      document.getElementById('quiz-next-btn').disabled = false;
+    }
+
+    function nextQuiz() {
+      quizIdx++;
+      renderQuizQuestion();
+    }
+
+    /* ================= INIT ================= */
+    renderBottomNavs();
+    renderCategoryChips();
+    updateStatsUI();
+  </script>
+</body>
+</html>
